@@ -26,7 +26,7 @@
     "uuid": "^11.0.3"
   },
   "devDependencies": {
-    "ws": "^8.21.3"
+    "ws": "^8.23.2"
   },
   "overrides": {
     "@fastify/static": {
