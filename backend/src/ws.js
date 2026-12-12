@@ -4,13 +4,15 @@ import { getMembership } from "./access.js";
 import { joinRoom, leaveRoom, leaveAll } from "./broadcast.js";
 
 const AUTH_WAIT_MS = 10000;
+const MAX_FRAME_BYTES = 16 * 1024;
+const BOARD_ID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 function expired(socket) {
   return typeof socket.taskoraExp === "number" && Date.now() / 1000 >= socket.taskoraExp;
 }
 
 export async function registerWebSocket(app) {
-  await app.register(websocket);
+  await app.register(websocket, { options: { maxPayload: MAX_FRAME_BYTES } });
 
   app.get("/ws", { websocket: true }, function (socket, request) {
     if (request.query && typeof request.query.token === "string" && request.query.token !== "") {
@@ -31,6 +33,10 @@ export async function registerWebSocket(app) {
       try {
         msg = JSON.parse(String(raw));
       } catch (err) {
+        return;
+      }
+
+      if (msg === null || typeof msg !== "object" || Array.isArray(msg)) {
         return;
       }
 
@@ -81,7 +87,8 @@ export async function registerWebSocket(app) {
         return;
       }
 
-      if (msg.type === "join" && msg.boardId) {
+      const validBoardId = typeof msg.boardId === "string" && BOARD_ID.test(msg.boardId);
+      if (msg.type === "join" && validBoardId) {
         getMembership(app.db, msg.boardId, user.id)
           .then(function (member) {
             if (expired(socket)) {
@@ -100,7 +107,7 @@ export async function registerWebSocket(app) {
           });
       }
 
-      if (msg.type === "leave" && msg.boardId) {
+      if (msg.type === "leave" && validBoardId) {
         leaveRoom(msg.boardId, socket);
       }
     });

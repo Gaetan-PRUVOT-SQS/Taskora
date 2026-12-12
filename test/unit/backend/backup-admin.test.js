@@ -137,6 +137,8 @@ describe("UNIT migration 005_instance_admin", function () {
       .prepare("INSERT INTO users (id, email, password_hash, name, created_at) VALUES (?, ?, ?, ?, ?)")
       .run("old", "old@test.com", "x", "Old", "2026-01-01");
 
+    await db.exec("CREATE TABLE cards (id TEXT PRIMARY KEY)");
+    await db.exec("CREATE TABLE card_comments (id TEXT PRIMARY KEY)");
     await runMigrations(db);
 
     const row = await db.prepare("SELECT is_admin FROM users WHERE id = ?").get("old");

@@ -53,6 +53,17 @@ export async function runMigrations(db) {
         );
       },
     },
+    {
+      id: "006_imported_card_metadata",
+      run: async function (database) {
+        await database.exec(
+          "ALTER TABLE cards ADD COLUMN IF NOT EXISTS imported_assignee_name TEXT"
+        );
+        await database.exec(
+          "ALTER TABLE card_comments ADD COLUMN IF NOT EXISTS imported_author_name TEXT"
+        );
+      },
+    },
   ];
 
   // Deux instances qui démarrent ensemble peuvent voir la même migration en

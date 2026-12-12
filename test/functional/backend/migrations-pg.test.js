@@ -23,6 +23,7 @@ const EXPECTED_MIGRATIONS = [
   "003_assignee_oauth",
   "004_postgres",
   "005_instance_admin",
+  "006_imported_card_metadata",
 ];
 
 async function tables(db) {

@@ -90,7 +90,7 @@ describe("FUNCTIONAL Phase 2-3", function () {
       headers: { authorization: "Bearer " + token },
     });
     assert.equal(exp.statusCode, 200);
-    assert.equal(exp.json().format, "taskora-board-v1");
+    assert.equal(exp.json().format, "taskora-board-v2");
     assert.ok(exp.json().board.columns.length >= 1);
 
     const imp = await app.inject({

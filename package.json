@@ -65,14 +65,28 @@
   },
   "overrides": {
     "@fastify/static": {
-      "glob": "^14.0.2"
+      "glob": "^15.0.3",
+      "minimatch": "^11.0.12"
     },
     "test-exclude": {
-      "glob": "^14.0.2",
-      "minimatch": "^11.0.1"
+      "glob": "^15.0.3",
+      "minimatch": "^11.0.12"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.12"
+    },
+    "@fastify/websocket": {
+      "ws": "^8.23.2"
+    },
+    "cross-spawn": "^7.1.1",
+    "chrome-remote-interface": {
+      "ws": "^7.5.14"
+    },
+    "@stryker-mutator/core": {
+      "minimatch": "^11.0.12"
+    },
+    "typed-rest-client": {
+      "qs": "^6.17.2"
     }
   }
 }

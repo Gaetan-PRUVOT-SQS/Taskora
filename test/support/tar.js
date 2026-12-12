@@ -5,6 +5,7 @@ export function readTarGz(buffer) {
   const tar = zlib.gunzipSync(buffer);
   const files = {};
   let offset = 0;
+  let pathOverride = null;
   while (offset + 512 <= tar.length) {
     const header = tar.subarray(offset, offset + 512);
     if (header.every(function (b) { return b === 0; })) {
@@ -16,7 +17,14 @@ export function readTarGz(buffer) {
       8
     );
     const start = offset + 512;
-    files[name] = tar.subarray(start, start + size);
+    const data = tar.subarray(start, start + size);
+    if (header[156] === 0x78) {
+      const pax = data.toString("utf8").match(/^\d+ path=(.*)\n$/s);
+      pathOverride = pax ? pax[1] : null;
+    } else {
+      files[pathOverride || name] = data;
+      pathOverride = null;
+    }
     offset = start + Math.ceil(size / 512) * 512;
   }
   return files;

@@ -14,6 +14,9 @@ change the feature docs in `docs/features/` or the `Couvre :` line of a test.
 | BR-BKP-01 | AC-BKP-02 | Un fichier minimal reçoit les valeurs par défaut. | acceptance | `test/acceptance/backend/export-import.test.js` |
 | BR-BKP-01 | AC-BKP-03 | Sans colonnes, les 4 colonnes standard sont créées. | acceptance | `test/acceptance/backend/export-import.test.js` |
 | BR-BKP-01 | AC-BKP-04 | Sans titre l'import est refusé ; un tableau inconnu ne s'exporte pas. | acceptance | `test/acceptance/backend/export-import.test.js` |
+| BR-BKP-01 | AC-BKP-07 | L’import v1 restaure le contenu lisible et signale les fichiers joints absents. | acceptance | `test/acceptance/backend/export-import.test.js` |
+| BR-BKP-01 | AC-BKP-08 | Un fichier joint v2 invalide est refusé sans créer le tableau. | acceptance | `test/acceptance/backend/export-import.test.js` |
+| BR-BKP-01 | AC-BKP-09 | Un export trop volumineux ou avec un fichier manquant échoue explicitement. | acceptance | `test/acceptance/backend/export-import.test.js` |
 | BR-BKP-01 | AC-BKP-UI-01 | Un backup ou un import refusé affiche un message par défaut. | integration | `test/functional/frontend/BoardsEdges.test.jsx` |
 | BR-BKP-02 | AC-BKP-06 | Sans droit d'administrateur, le backup répond 401 ou 403 et le bouton est masqué. | integration, unit | `test/functional/backend/admin-cli.test.js`<br>`test/functional/backend/assignee-search-backup.test.js`<br>`test/functional/backend/backup-access.test.js`<br>`test/functional/frontend/BoardsBackup.test.jsx`<br>`test/unit/backend/backup-admin.test.js`<br>`test/unit/frontend/backupApi.test.js` |
 | BR-BKP-03 | AC-BKP-05 | Le journal garde l'ordre, l'auteur et survit à un contenu illisible. | acceptance | `test/acceptance/backend/export-import.test.js` |
@@ -98,4 +101,4 @@ change the feature docs in `docs/features/` or the `Couvre :` line of a test.
 | BR-UI-01 | AC-UI-01 | Sans session, les routes protégées renvoient vers la connexion ; un écran planté affiche un message neutre. | integration, unit | `test/functional/frontend/coverageScreens.test.jsx`<br>`test/unit/frontend/ErrorBoundary.test.jsx`<br>`test/unit/frontend/strictUi.test.jsx` |
 | BR-UI-02 | AC-UI-02 | Les appels API utilisent le bon verbe, le bon corps et remontent message et statut. | unit | `test/unit/frontend/apiContract.test.js`<br>`test/unit/frontend/client.test.js` |
 
-Summary: 31 business rules, 92 acceptance criteria, 92 covered.
+Summary: 31 business rules, 95 acceptance criteria, 95 covered.

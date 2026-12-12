@@ -202,6 +202,7 @@ export async function createCardsRoutes(app) {
         return reply.code(400).send({ error: "Position invalide" });
       }
       const moving = body.column_id !== undefined || body.position !== undefined;
+      const importedAssigneeName = body.assignee_id !== undefined ? null : card.imported_assignee_name;
       let dueDate = card.due_date;
       if (body.due_date !== undefined) {
         dueDate = body.due_date;
@@ -245,7 +246,7 @@ export async function createCardsRoutes(app) {
         }
         await tx
           .prepare(
-            "UPDATE cards SET title = ?, description = ?, due_date = ?, cover_color = ?, assignee_id = ? WHERE id = ?"
+            "UPDATE cards SET title = ?, description = ?, due_date = ?, cover_color = ?, assignee_id = ?, imported_assignee_name = ? WHERE id = ?"
           )
           .run(
             title,
@@ -253,6 +254,7 @@ export async function createCardsRoutes(app) {
             dueDate,
             coverColor,
             assigneeId,
+            importedAssigneeName,
             request.params.id
           );
         if (moving) {

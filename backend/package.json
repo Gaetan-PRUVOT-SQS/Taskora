@@ -26,11 +26,15 @@
     "uuid": "^11.0.3"
   },
   "devDependencies": {
-    "ws": "^8.21.3"
+    "ws": "^8.23.2"
   },
   "overrides": {
     "@fastify/static": {
-      "glob": "^14.0.2"
+      "glob": "^15.0.3",
+      "minimatch": "^11.0.12"
+    },
+    "@fastify/websocket": {
+      "ws": "^8.23.2"
     }
   }
 }

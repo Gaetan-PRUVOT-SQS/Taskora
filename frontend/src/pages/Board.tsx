@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext.tsx";
 import * as boardsApi from "../api/boards.ts";
 import * as cardsApi from "../api/cards.ts";
@@ -21,6 +21,7 @@ export function Board() {
   const params = useParams();
   const auth = useAuth();
   const navigate = useNavigate();
+  const state = useLocation().state as { importWarning?: string } | null;
   const [board, setBoard] = useState<BoardDetail | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -371,6 +372,7 @@ export function Board() {
       </header>
 
       {error ? <p className="error board-error">{error}</p> : null}
+      {state?.importWarning ? <p role="status" className="board-error">{state.importWarning}</p> : null}
 
       {viewMode === "list" ? (
         <div className="board-toolbar">

@@ -35,6 +35,7 @@ export interface Comment {
   body: string;
   user_id?: string;
   user_name?: string;
+  imported_author_name?: string | null;
   created_at: string;
   card_id?: string;
   board_id?: string;
@@ -58,6 +59,7 @@ export interface Card {
   cover_color?: string | null;
   assignee_id?: string | null;
   assignee_name?: string | null;
+  imported_assignee_name?: string | null;
   labelIds?: string[];
   checklists?: Checklist[];
   comments?: Comment[];
@@ -82,6 +84,7 @@ export interface Member {
 }
 
 export interface BoardSummary {
+  missing_attachments?: number;
   id: string;
   title: string;
   description?: string;

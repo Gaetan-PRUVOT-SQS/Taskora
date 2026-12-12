@@ -101,6 +101,8 @@ describe("canal temps réel : protocole d'authentification et de room", { concur
   it("AC-RT-01 un message illisible est ignoré, l'authentification qui suit fonctionne", async function () {
     const s = await connect(port);
     s.send("pas du json");
+    s.send(JSON.stringify([]));
+    s.send(JSON.stringify(null));
     s.send(JSON.stringify({ type: "auth", token: token }));
     await until(s, "auth-ok");
     s.close();

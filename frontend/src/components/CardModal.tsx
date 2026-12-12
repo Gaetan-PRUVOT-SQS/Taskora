@@ -329,6 +329,9 @@ export function CardModal(props: CardModalProps) {
               );
             })}
           </select>
+          {!liveCard.assignee_id && liveCard.imported_assignee_name ? (
+            <small>Ancienne attribution : {liveCard.imported_assignee_name}</small>
+          ) : null}
         </label>
 
         <label>
@@ -550,7 +553,7 @@ export function CardModal(props: CardModalProps) {
               return (
                 <li key={c.id} className="comment-item">
                   <div className="comment-meta">
-                    <strong>{c.user_name || "Utilisateur"}</strong>
+                    <strong>{c.imported_author_name ? c.imported_author_name + " (importé)" : c.user_name || "Utilisateur"}</strong>
                     <span className="comment-date">
                       {new Date(c.created_at).toLocaleString()}
                     </span>

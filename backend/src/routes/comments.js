@@ -26,6 +26,7 @@ function mapComment(row) {
     card_id: row.card_id,
     user_id: row.user_id,
     user_name: row.user_name || null,
+    imported_author_name: row.imported_author_name || null,
     body: row.body,
     created_at: row.created_at,
     updated_at: row.updated_at,
@@ -50,7 +51,7 @@ export async function createCommentsRoutes(app) {
 
       const rows = await app.db
         .prepare(
-          `SELECT c.id, c.card_id, c.user_id, c.body, c.created_at, c.updated_at,
+          `SELECT c.id, c.card_id, c.user_id, c.body, c.created_at, c.updated_at, c.imported_author_name,
                   u.name AS user_name
            FROM card_comments c
            JOIN users u ON u.id = c.user_id
@@ -193,6 +194,7 @@ export async function createCommentsRoutes(app) {
         card_id: row.card_id,
         user_id: row.user_id,
         user_name: request.user.name,
+        imported_author_name: row.imported_author_name || null,
         body: String(body).trim(),
         created_at: row.created_at,
         updated_at: now,

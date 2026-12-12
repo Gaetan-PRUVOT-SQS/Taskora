@@ -92,7 +92,9 @@ export function Boards() {
       const text = await file.text();
       const data: unknown = JSON.parse(text) as unknown;
       const board = await boardsApi.importBoard(data);
-      void navigate("/boards/" + board.id);
+      void navigate("/boards/" + board.id, board.missing_attachments ? {
+        state: { importWarning: "L’ancien export ne contient pas les fichiers de " + board.missing_attachments + " pièce(s) jointe(s)." },
+      } : undefined);
     } catch (err) {
       setError((err instanceof Error ? err.message : "") || "Import impossible");
     }

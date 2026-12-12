@@ -9,11 +9,9 @@ function writeOctal(buf, offset, length, value) {
   buf[offset + length - 1] = 0;
 }
 
-function tarHeader(name, size, mtime) {
+function tarHeader(name, size, mtime, type = "0") {
   const header = Buffer.alloc(512);
-  // nom (100 octets max)
-  const nameSafe = name.slice(0, 100);
-  header.write(nameSafe, 0, "utf8");
+  header.write(name, 0, 100, "utf8");
 
   // mode 0644
   writeOctal(header, 100, 8, 0o644);
@@ -26,8 +24,7 @@ function tarHeader(name, size, mtime) {
   writeOctal(header, 136, 12, Math.floor(mtime / 1000));
   // checksum placeholder spaces
   header.fill(0x20, 148, 156);
-  // typeflag '0' = fichier normal
-  header[156] = 0x30;
+  header[156] = type.charCodeAt(0);
   // magic ustar
   header.write("ustar\0", 257, "ascii");
   header.write("00", 263, "ascii");
@@ -36,7 +33,7 @@ function tarHeader(name, size, mtime) {
   for (let i = 0; i < 512; i++) {
     sum = sum + header[i];
   }
-  writeOctal(header, 148, 8, sum);
+  writeOctal(header, 148, 7, sum);
   // le champ checksum se termine souvent par NUL + espace
   header[155] = 0x20;
 
@@ -51,6 +48,17 @@ function padTo512(size) {
   return Buffer.alloc(512 - rem);
 }
 
+// En-tête POSIX PAX pour les chemins qui ne tiennent pas dans le champ ustar.
+function paxPath(name) {
+  const value = " path=" + name + "\n";
+  const bytes = Buffer.byteLength(value);
+  let length = bytes + 1;
+  while (bytes + String(length).length !== length) {
+    length = bytes + String(length).length;
+  }
+  return Buffer.from(String(length) + value, "utf8");
+}
+
 export function createTarGz(entries) {
   const parts = [];
   const now = Date.now();
@@ -60,7 +68,13 @@ export function createTarGz(entries) {
     const data = Buffer.isBuffer(entry.data)
       ? entry.data
       : Buffer.from(entry.data || "");
-    parts.push(tarHeader(entry.name, data.length, now));
+    let name = entry.name;
+    if (Buffer.byteLength(name) > 100 || /[^\x20-\x7e]/.test(name)) {
+      const pax = paxPath(name);
+      parts.push(tarHeader("PaxHeaders/" + i, pax.length, now, "x"), pax, padTo512(pax.length));
+      name = "PaxFile/" + i;
+    }
+    parts.push(tarHeader(name, data.length, now));
     parts.push(data);
     parts.push(padTo512(data.length));
   }

@@ -115,7 +115,7 @@ describe("FUNCTIONAL /api/backup réservé à l'admin d'instance (B-01)", functi
       url: "/api/cards/" + card.json().id + "/attachments",
       headers: { authorization: "Bearer " + admin.token },
       payload: {
-        filename: "notes.txt",
+        filename: "notes-" + "a".repeat(90) + ".txt",
         mime: "text/plain",
         content_base64: Buffer.from("pièce jointe").toString("base64"),
       },
@@ -241,6 +241,8 @@ describe("FUNCTIONAL /api/backup réservé à l'admin d'instance (B-01)", functi
     });
     assert.equal(uploads.length, 1);
     assert.equal(files[uploads[0]].toString("utf8"), "pièce jointe");
+    assert.ok(manifest.files.includes(uploads[0]));
+    assert.ok(uploads[0].length > 100);
     assert.equal(whole.indexOf("contenu hors upload"), -1);
   });
 
